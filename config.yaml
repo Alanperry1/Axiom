@@ -1,0 +1,25 @@
+proxy_listen: 127.0.0.1:8080
+management_listen: 127.0.0.1:9090
+database: data/axiom.db
+
+# On the first start these defaults seed SQLite. Subsequent edits use the dashboard or REST API.
+settings:
+  upstream: http://127.0.0.1:8081
+  requests_per_second: 25
+  burst: 50
+  block_threshold: 3
+  window_seconds: 60
+  block_seconds: 300
+rules:
+  - name: SQL injection
+    severity: high
+    pattern: '(?i)\bunion\s+(?:all\s+)?select\b|\b(?:drop|alter)\s+table\b|\b(?:or|and)\s+\d+\s*=\s*\d+\b|\bAXIOM_FIXTURE_SQLI\b'
+    enabled: true
+  - name: Cross-site scripting
+    severity: high
+    pattern: '(?i)<\s*script\b|\bon(?:error|load)\s*=|\bjavascript\s*:|\bAXIOM_FIXTURE_XSS\b'
+    enabled: true
+  - name: Path traversal
+    severity: medium
+    pattern: '(?:^|[/\\])\.\.(?:[/\\]|$)|(?i:\bAXIOM_FIXTURE_PATH\b)'
+    enabled: true

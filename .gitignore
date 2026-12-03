@@ -1,0 +1,6 @@
+/data/
+.env
+/dashboard/node_modules/
+/dashboard/dist/
+*.tsbuildinfo
+/bin/
